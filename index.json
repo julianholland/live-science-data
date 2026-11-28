@@ -223,7 +223,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-11-28T22:30:00+01:00",
+      "updated_at": "2026-11-28T22:32:07+01:00",
       "state": "running",
       "workflow": "novelty_selection",
       "elements": [
@@ -283,7 +283,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-11-28T22:30:00+01:00",
+      "updated_at": "2026-11-28T22:59:52+01:00",
       "state": "running",
       "workflow": "committee_uncertainty",
       "elements": [
@@ -323,8 +323,8 @@
         "high_accuracy_eval": {
           "status": "active",
           "total": 50,
-          "done": 24,
-          "succeeded": 24,
+          "done": 34,
+          "succeeded": 34,
           "failed": 0
         }
       },
@@ -403,7 +403,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-11-28T22:24:34+01:00",
+      "updated_at": "2026-11-28T22:35:45+01:00",
       "state": "running",
       "workflow": "novelty_selection",
       "elements": [
@@ -413,33 +413,26 @@
       "generator": "ezga",
       "evaluator": "qe",
       "loop": {
-        "current": 2,
+        "current": 3,
         "total": 5,
-        "completed": 2
+        "completed": 3
       },
-      "phase": "high_accuracy_eval",
+      "phase": "train_mlip",
       "phases": {
         "train_mlip": {
-          "status": "done",
+          "status": "active",
           "fits_total": 1,
-          "fits_done": 1,
+          "fits_done": 0,
           "fits_failed": 0,
-          "epochs": [
-            300
-          ],
-          "max_epochs": 300
+          "max_epochs": "dynamic"
         },
         "generate_structures": {
-          "status": "done",
+          "status": "pending",
           "candidates_target": 500,
           "selected_target": 50
         },
         "high_accuracy_eval": {
-          "status": "active",
-          "total": 50,
-          "done": 48,
-          "succeeded": 47,
-          "failed": 1
+          "status": "pending"
         }
       },
       "best_model": {
@@ -450,7 +443,7 @@
         "mae_f_mev_per_a": 172.3,
         "n_structures": 38
       },
-      "report_loop": 1,
+      "report_loop": 2,
       "id": "viper_omat_ezga_novelty",
       "title": "Carbon: Novelty × EZGA",
       "description": "Carbon MACE potential fine-tuned from the MACE-OMAT foundation model, using novelty selection with EZGA genetic-algorithm search exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
