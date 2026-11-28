@@ -403,7 +403,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-11-28T19:53:36+01:00",
+      "updated_at": "2026-11-28T21:29:55+01:00",
       "state": "running",
       "workflow": "novelty_selection",
       "elements": [
@@ -437,8 +437,8 @@
         "high_accuracy_eval": {
           "status": "active",
           "total": 50,
-          "done": 14,
-          "succeeded": 14,
+          "done": 22,
+          "succeeded": 22,
           "failed": 0
         }
       },
