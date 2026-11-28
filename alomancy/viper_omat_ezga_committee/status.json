@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "kind": "alomancy",
-  "updated_at": "2026-11-27T08:10:10+01:00",
-  "state": "stalled",
+  "updated_at": "2026-11-28T14:11:01+01:00",
+  "state": "running",
   "workflow": "committee_uncertainty",
   "elements": [
     "C"
