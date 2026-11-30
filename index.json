@@ -173,7 +173,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-11-30T08:29:01+01:00",
+      "updated_at": "2026-11-30T08:32:58+01:00",
       "state": "running",
       "workflow": "random_selection",
       "elements": [
@@ -187,7 +187,7 @@
         "total": 5,
         "completed": 2
       },
-      "phase": "generate_structures",
+      "phase": "high_accuracy_eval",
       "phases": {
         "train_mlip": {
           "status": "done",
@@ -200,14 +200,19 @@
           "max_epochs": 300
         },
         "generate_structures": {
-          "status": "active",
+          "status": "done",
           "candidates_target": 500,
           "selected_target": 50,
-          "md_runs_done": 49,
+          "candidates": 500,
+          "md_runs_done": 50,
           "md_runs_total": 50
         },
         "high_accuracy_eval": {
-          "status": "pending"
+          "status": "active",
+          "total": 50,
+          "done": 0,
+          "succeeded": 0,
+          "failed": 0
         }
       },
       "best_model": {
@@ -288,7 +293,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-11-30T07:11:48+01:00",
+      "updated_at": "2026-11-30T08:57:33+01:00",
       "state": "running",
       "workflow": "committee_uncertainty",
       "elements": [
@@ -320,7 +325,7 @@
           "status": "active",
           "candidates_target": 500,
           "selected_target": 50,
-          "md_runs_done": 0,
+          "md_runs_done": 19,
           "md_runs_total": 50
         },
         "high_accuracy_eval": {
