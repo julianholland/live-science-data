@@ -357,7 +357,7 @@
       "schema": 1,
       "kind": "alomancy",
       "updated_at": "2026-12-01T12:31:26+01:00",
-      "state": "running",
+      "state": "stalled",
       "workflow": "random_selection",
       "elements": [
         "C"
