@@ -293,8 +293,8 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-01T16:19:16+01:00",
-      "state": "stalled",
+      "updated_at": "2026-12-02T22:20:27+01:00",
+      "state": "running",
       "workflow": "committee_uncertainty",
       "elements": [
         "C"
