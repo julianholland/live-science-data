@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "kind": "alomancy",
-  "updated_at": "2026-12-01T14:36:39+01:00",
-  "state": "stalled",
+  "updated_at": "2026-12-02T20:37:36+01:00",
+  "state": "running",
   "workflow": "random_selection",
   "elements": [
     "C"
