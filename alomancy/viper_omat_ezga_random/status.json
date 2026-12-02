@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "kind": "alomancy",
-  "updated_at": "2026-12-01T12:31:26+01:00",
-  "state": "stalled",
+  "updated_at": "2026-12-02T13:26:29+01:00",
+  "state": "running",
   "workflow": "random_selection",
   "elements": [
     "C"
@@ -35,8 +35,8 @@
     "high_accuracy_eval": {
       "status": "active",
       "total": 50,
-      "done": 4,
-      "succeeded": 4,
+      "done": 6,
+      "succeeded": 6,
       "failed": 0
     }
   },
