@@ -4,7 +4,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-02T07:56:12+01:00",
+      "updated_at": "2026-12-02T12:21:44+01:00",
       "state": "running",
       "workflow": "committee_uncertainty",
       "elements": [
@@ -28,7 +28,6 @@
           "status": "done",
           "fits_total": 5,
           "fits_done": 5,
-          "fits_failed": 0,
           "epochs": [
             300,
             300,
@@ -42,9 +41,7 @@
           "status": "active",
           "candidates_target": 1000,
           "selected_target": 50,
-          "candidates": 1000,
-          "md_runs_done": 30,
-          "md_runs_total": 30
+          "candidates": 1000
         },
         "high_accuracy_eval": {
           "status": "pending"
