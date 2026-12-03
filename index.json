@@ -233,7 +233,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-02T16:34:44+01:00",
+      "updated_at": "2026-12-03T09:57:16+01:00",
       "state": "running",
       "workflow": "novelty_selection",
       "elements": [
@@ -270,8 +270,8 @@
         "high_accuracy_eval": {
           "status": "active",
           "total": 50,
-          "done": 0,
-          "succeeded": 0,
+          "done": 11,
+          "succeeded": 11,
           "failed": 0
         }
       },
@@ -356,7 +356,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-03T09:24:23+01:00",
+      "updated_at": "2026-12-03T09:59:58+01:00",
       "state": "running",
       "workflow": "random_selection",
       "elements": [
@@ -390,9 +390,9 @@
         "high_accuracy_eval": {
           "status": "active",
           "total": 50,
-          "done": 42,
-          "succeeded": 42,
-          "failed": 0
+          "done": 50,
+          "succeeded": 49,
+          "failed": 1
         }
       },
       "best_model": {
