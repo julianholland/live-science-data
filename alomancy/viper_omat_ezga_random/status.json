@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "kind": "alomancy",
-  "updated_at": "2026-12-03T09:59:58+01:00",
+  "updated_at": "2026-12-03T10:16:38+01:00",
   "state": "running",
   "workflow": "random_selection",
   "elements": [
@@ -11,11 +11,11 @@
   "generator": "ezga",
   "evaluator": "qe",
   "loop": {
-    "current": 2,
+    "current": 3,
     "total": 5,
-    "completed": 2
+    "completed": 3
   },
-  "phase": "high_accuracy_eval",
+  "phase": "generate_structures",
   "phases": {
     "train_mlip": {
       "status": "done",
@@ -28,27 +28,25 @@
       "max_epochs": 300
     },
     "generate_structures": {
-      "status": "done",
+      "status": "active",
       "candidates_target": 500,
-      "selected_target": 50
+      "selected_target": 50,
+      "md_runs_done": 0,
+      "md_runs_total": 1
     },
     "high_accuracy_eval": {
-      "status": "active",
-      "total": 50,
-      "done": 50,
-      "succeeded": 49,
-      "failed": 1
+      "status": "pending"
     }
   },
   "best_model": {
-    "loop": 2,
+    "loop": 3,
     "trainer": "mace",
     "split": "test",
-    "mae_e_mev_per_atom": 37.79,
-    "mae_f_mev_per_a": 195.4,
-    "n_structures": 38
+    "mae_e_mev_per_atom": 38.83,
+    "mae_f_mev_per_a": 201.2,
+    "n_structures": 48
   },
-  "report_loop": 1,
+  "report_loop": 2,
   "id": "viper_omat_ezga_random",
   "title": "Carbon: Random × EZGA",
   "description": "Carbon MACE potential fine-tuned from the MACE-OMAT foundation model, using random selection (baseline) with EZGA genetic-algorithm search exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
