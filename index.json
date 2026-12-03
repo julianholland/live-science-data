@@ -356,7 +356,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-03T07:56:03+01:00",
+      "updated_at": "2026-12-03T08:26:03+01:00",
       "state": "running",
       "workflow": "random_selection",
       "elements": [
@@ -390,8 +390,8 @@
         "high_accuracy_eval": {
           "status": "active",
           "total": 50,
-          "done": 35,
-          "succeeded": 35,
+          "done": 37,
+          "succeeded": 37,
           "failed": 0
         }
       },
