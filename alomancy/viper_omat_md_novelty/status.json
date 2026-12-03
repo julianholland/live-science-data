@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "kind": "alomancy",
-  "updated_at": "2026-12-03T10:56:43+01:00",
+  "updated_at": "2026-12-03T11:25:28+01:00",
   "state": "running",
   "workflow": "novelty_selection",
   "elements": [
@@ -11,11 +11,11 @@
   "generator": "md",
   "evaluator": "qe",
   "loop": {
-    "current": 2,
+    "current": 3,
     "total": 5,
-    "completed": 2
+    "completed": 3
   },
-  "phase": "high_accuracy_eval",
+  "phase": "generate_structures",
   "phases": {
     "train_mlip": {
       "status": "done",
@@ -28,30 +28,25 @@
       "max_epochs": 300
     },
     "generate_structures": {
-      "status": "done",
+      "status": "active",
       "candidates_target": 500,
       "selected_target": 50,
-      "candidates": 500,
-      "md_runs_done": 50,
+      "md_runs_done": 0,
       "md_runs_total": 50
     },
     "high_accuracy_eval": {
-      "status": "active",
-      "total": 50,
-      "done": 47,
-      "succeeded": 44,
-      "failed": 3
+      "status": "pending"
     }
   },
   "best_model": {
-    "loop": 2,
+    "loop": 3,
     "trainer": "mace",
     "split": "test",
-    "mae_e_mev_per_atom": 27.56,
-    "mae_f_mev_per_a": 92.0,
-    "n_structures": 38
+    "mae_e_mev_per_atom": 24.51,
+    "mae_f_mev_per_a": 74.4,
+    "n_structures": 47
   },
-  "report_loop": 1,
+  "report_loop": 2,
   "id": "viper_omat_md_novelty",
   "title": "Carbon: Novelty × NPT MD",
   "description": "Carbon MACE potential fine-tuned from the MACE-OMAT foundation model, using novelty selection with NPT molecular dynamics exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
