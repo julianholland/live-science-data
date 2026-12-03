@@ -233,7 +233,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-03T10:27:25+01:00",
+      "updated_at": "2026-12-03T10:56:43+01:00",
       "state": "running",
       "workflow": "novelty_selection",
       "elements": [
@@ -270,9 +270,9 @@
         "high_accuracy_eval": {
           "status": "active",
           "total": 50,
-          "done": 28,
-          "succeeded": 27,
-          "failed": 1
+          "done": 47,
+          "succeeded": 44,
+          "failed": 3
         }
       },
       "best_model": {
@@ -356,64 +356,9 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-03T10:16:38+01:00",
+      "updated_at": "2026-12-03T10:32:03+01:00",
       "state": "running",
       "workflow": "random_selection",
-      "elements": [
-        "C"
-      ],
-      "trainer": "mace",
-      "generator": "ezga",
-      "evaluator": "qe",
-      "loop": {
-        "current": 3,
-        "total": 5,
-        "completed": 3
-      },
-      "phase": "generate_structures",
-      "phases": {
-        "train_mlip": {
-          "status": "done",
-          "fits_total": 1,
-          "fits_done": 1,
-          "fits_failed": 0,
-          "epochs": [
-            300
-          ],
-          "max_epochs": 300
-        },
-        "generate_structures": {
-          "status": "active",
-          "candidates_target": 500,
-          "selected_target": 50,
-          "md_runs_done": 0,
-          "md_runs_total": 1
-        },
-        "high_accuracy_eval": {
-          "status": "pending"
-        }
-      },
-      "best_model": {
-        "loop": 3,
-        "trainer": "mace",
-        "split": "test",
-        "mae_e_mev_per_atom": 38.83,
-        "mae_f_mev_per_a": 201.2,
-        "n_structures": 48
-      },
-      "report_loop": 2,
-      "id": "viper_omat_ezga_random",
-      "title": "Carbon: Random × EZGA",
-      "description": "Carbon MACE potential fine-tuned from the MACE-OMAT foundation model, using random selection (baseline) with EZGA genetic-algorithm search exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
-      "gif": "structures.gif",
-      "report": "report/report.md"
-    },
-    {
-      "schema": 1,
-      "kind": "alomancy",
-      "updated_at": "2026-12-02T19:25:07+01:00",
-      "state": "running",
-      "workflow": "novelty_selection",
       "elements": [
         "C"
       ],
@@ -447,6 +392,63 @@
           "total": 50,
           "done": 0,
           "succeeded": 0,
+          "failed": 0
+        }
+      },
+      "best_model": {
+        "loop": 3,
+        "trainer": "mace",
+        "split": "test",
+        "mae_e_mev_per_atom": 38.83,
+        "mae_f_mev_per_a": 201.2,
+        "n_structures": 48
+      },
+      "report_loop": 2,
+      "id": "viper_omat_ezga_random",
+      "title": "Carbon: Random × EZGA",
+      "description": "Carbon MACE potential fine-tuned from the MACE-OMAT foundation model, using random selection (baseline) with EZGA genetic-algorithm search exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
+      "gif": "structures.gif",
+      "report": "report/report.md"
+    },
+    {
+      "schema": 1,
+      "kind": "alomancy",
+      "updated_at": "2026-12-03T10:59:59+01:00",
+      "state": "running",
+      "workflow": "novelty_selection",
+      "elements": [
+        "C"
+      ],
+      "trainer": "mace",
+      "generator": "ezga",
+      "evaluator": "qe",
+      "loop": {
+        "current": 3,
+        "total": 5,
+        "completed": 3
+      },
+      "phase": "high_accuracy_eval",
+      "phases": {
+        "train_mlip": {
+          "status": "done",
+          "fits_total": 1,
+          "fits_done": 1,
+          "fits_failed": 0,
+          "epochs": [
+            300
+          ],
+          "max_epochs": 300
+        },
+        "generate_structures": {
+          "status": "done",
+          "candidates_target": 500,
+          "selected_target": 50
+        },
+        "high_accuracy_eval": {
+          "status": "active",
+          "total": 50,
+          "done": 7,
+          "succeeded": 7,
           "failed": 0
         }
       },
