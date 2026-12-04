@@ -278,7 +278,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-04T04:21:09+01:00",
+      "updated_at": "2026-12-04T10:59:46+01:00",
       "state": "running",
       "workflow": "committee_uncertainty",
       "elements": [
@@ -318,8 +318,8 @@
         "high_accuracy_eval": {
           "status": "active",
           "total": 50,
-          "done": 0,
-          "succeeded": 0,
+          "done": 12,
+          "succeeded": 12,
           "failed": 0
         }
       },
@@ -342,7 +342,7 @@
       "schema": 1,
       "kind": "alomancy",
       "updated_at": "2026-12-03T10:32:03+01:00",
-      "state": "running",
+      "state": "stalled",
       "workflow": "random_selection",
       "elements": [
         "C"
@@ -448,7 +448,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-04T10:26:43+01:00",
+      "updated_at": "2026-12-04T10:53:39+01:00",
       "state": "running",
       "workflow": "committee_uncertainty",
       "elements": [
@@ -485,9 +485,9 @@
         "high_accuracy_eval": {
           "status": "active",
           "total": 50,
-          "done": 37,
-          "succeeded": 37,
-          "failed": 0
+          "done": 48,
+          "succeeded": 47,
+          "failed": 1
         }
       },
       "best_model": {
