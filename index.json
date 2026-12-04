@@ -233,7 +233,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-03T11:25:28+01:00",
+      "updated_at": "2026-12-04T05:16:16+01:00",
       "state": "running",
       "workflow": "novelty_selection",
       "elements": [
@@ -263,7 +263,7 @@
           "status": "active",
           "candidates_target": 500,
           "selected_target": 50,
-          "md_runs_done": 0,
+          "md_runs_done": 5,
           "md_runs_total": 50
         },
         "high_accuracy_eval": {
@@ -408,7 +408,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-04T04:35:12+01:00",
+      "updated_at": "2026-12-04T05:28:49+01:00",
       "state": "running",
       "workflow": "novelty_selection",
       "elements": [
@@ -442,8 +442,8 @@
         "high_accuracy_eval": {
           "status": "active",
           "total": 50,
-          "done": 27,
-          "succeeded": 27,
+          "done": 45,
+          "succeeded": 45,
           "failed": 0
         }
       },
