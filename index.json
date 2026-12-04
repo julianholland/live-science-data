@@ -408,7 +408,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-03T11:44:49+01:00",
+      "updated_at": "2026-12-04T01:26:02+01:00",
       "state": "running",
       "workflow": "novelty_selection",
       "elements": [
