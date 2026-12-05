@@ -228,7 +228,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-05T15:37:31+01:00",
+      "updated_at": "2026-12-05T22:58:50+01:00",
       "state": "running",
       "workflow": "novelty_selection",
       "elements": [
@@ -265,8 +265,8 @@
         "high_accuracy_eval": {
           "status": "active",
           "total": 50,
-          "done": 0,
-          "succeeded": 0,
+          "done": 6,
+          "succeeded": 6,
           "failed": 0
         }
       },
