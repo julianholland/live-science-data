@@ -173,7 +173,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-06T13:34:05+01:00",
+      "updated_at": "2026-12-06T14:19:35+01:00",
       "state": "running",
       "workflow": "random_selection",
       "elements": [
@@ -210,8 +210,8 @@
         "high_accuracy_eval": {
           "status": "active",
           "total": 50,
-          "done": 1,
-          "succeeded": 1,
+          "done": 3,
+          "succeeded": 3,
           "failed": 0
         }
       },
