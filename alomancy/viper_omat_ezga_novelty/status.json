@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "kind": "alomancy",
-  "updated_at": "2026-12-06T12:34:57+01:00",
+  "updated_at": "2026-12-06T13:25:50+01:00",
   "state": "running",
   "workflow": "novelty_selection",
   "elements": [
@@ -35,8 +35,8 @@
     "high_accuracy_eval": {
       "status": "active",
       "total": 50,
-      "done": 37,
-      "succeeded": 37,
+      "done": 46,
+      "succeeded": 46,
       "failed": 0
     }
   },
