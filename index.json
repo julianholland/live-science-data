@@ -233,7 +233,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-06T01:12:53+01:00",
+      "updated_at": "2026-12-06T06:44:35+01:00",
       "state": "running",
       "workflow": "novelty_selection",
       "elements": [
@@ -247,31 +247,36 @@
         "total": 5,
         "completed": 4
       },
-      "phase": "train_mlip",
+      "phase": "generate_structures",
       "phases": {
         "train_mlip": {
-          "status": "active",
+          "status": "done",
           "fits_total": 1,
-          "fits_done": 0,
+          "fits_done": 1,
           "fits_failed": 0,
-          "max_epochs": "dynamic"
+          "epochs": [
+            300
+          ],
+          "max_epochs": 300
         },
         "generate_structures": {
-          "status": "pending",
+          "status": "active",
           "candidates_target": 500,
-          "selected_target": 50
+          "selected_target": 50,
+          "md_runs_done": 0,
+          "md_runs_total": 50
         },
         "high_accuracy_eval": {
           "status": "pending"
         }
       },
       "best_model": {
-        "loop": 3,
+        "loop": 4,
         "trainer": "mace",
         "split": "test",
-        "mae_e_mev_per_atom": 24.51,
-        "mae_f_mev_per_a": 74.4,
-        "n_structures": 47
+        "mae_e_mev_per_atom": 18.77,
+        "mae_f_mev_per_a": 63.5,
+        "n_structures": 57
       },
       "report_loop": 3,
       "id": "viper_omat_md_novelty",
@@ -283,7 +288,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-06T05:47:49+01:00",
+      "updated_at": "2026-12-06T06:59:22+01:00",
       "state": "running",
       "workflow": "committee_uncertainty",
       "elements": [
@@ -315,7 +320,7 @@
           "status": "active",
           "candidates_target": 500,
           "selected_target": 50,
-          "md_runs_done": 3,
+          "md_runs_done": 4,
           "md_runs_total": 50
         },
         "high_accuracy_eval": {
@@ -395,7 +400,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-06T06:17:35+01:00",
+      "updated_at": "2026-12-06T06:53:10+01:00",
       "state": "running",
       "workflow": "novelty_selection",
       "elements": [
@@ -429,8 +434,8 @@
         "high_accuracy_eval": {
           "status": "active",
           "total": 50,
-          "done": 2,
-          "succeeded": 2,
+          "done": 4,
+          "succeeded": 4,
           "failed": 0
         }
       },
