@@ -400,7 +400,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-06T08:20:15+01:00",
+      "updated_at": "2026-12-06T08:57:13+01:00",
       "state": "running",
       "workflow": "novelty_selection",
       "elements": [
@@ -434,8 +434,8 @@
         "high_accuracy_eval": {
           "status": "active",
           "total": 50,
-          "done": 13,
-          "succeeded": 13,
+          "done": 17,
+          "succeeded": 17,
           "failed": 0
         }
       },
