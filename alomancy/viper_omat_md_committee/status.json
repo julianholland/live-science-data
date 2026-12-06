@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "kind": "alomancy",
-  "updated_at": "2026-12-05T15:51:50+01:00",
+  "updated_at": "2026-12-06T03:43:54+01:00",
   "state": "running",
   "workflow": "committee_uncertainty",
   "elements": [
@@ -15,34 +15,38 @@
     "total": 5,
     "completed": 3
   },
-  "phase": "train_mlip",
+  "phase": "generate_structures",
   "phases": {
     "train_mlip": {
-      "status": "active",
+      "status": "done",
       "fits_total": 3,
-      "fits_done": 1,
+      "fits_done": 3,
       "fits_failed": 0,
       "epochs": [
+        300,
+        300,
         300
       ],
       "max_epochs": 300
     },
     "generate_structures": {
-      "status": "pending",
+      "status": "active",
       "candidates_target": 500,
-      "selected_target": 50
+      "selected_target": 50,
+      "md_runs_done": 0,
+      "md_runs_total": 50
     },
     "high_accuracy_eval": {
       "status": "pending"
     }
   },
   "best_model": {
-    "loop": 2,
+    "loop": 3,
     "trainer": "mace",
     "split": "test",
-    "mae_e_mev_per_atom": 28.15,
-    "mae_f_mev_per_a": 141.7,
-    "n_structures": 32
+    "mae_e_mev_per_atom": 23.3,
+    "mae_f_mev_per_a": 137.7,
+    "n_structures": 42
   },
   "report_loop": 2,
   "id": "viper_omat_md_committee",
