@@ -223,7 +223,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-06T06:44:35+01:00",
+      "updated_at": "2026-12-07T05:29:34+01:00",
       "state": "running",
       "workflow": "novelty_selection",
       "elements": [
@@ -253,7 +253,7 @@
           "status": "active",
           "candidates_target": 500,
           "selected_target": 50,
-          "md_runs_done": 0,
+          "md_runs_done": 2,
           "md_runs_total": 50
         },
         "high_accuracy_eval": {
@@ -436,7 +436,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-07T04:12:10+01:00",
+      "updated_at": "2026-12-07T05:12:44+01:00",
       "state": "running",
       "workflow": "committee_uncertainty",
       "elements": [
@@ -450,7 +450,7 @@
         "total": 5,
         "completed": 4
       },
-      "phase": "generate_structures",
+      "phase": "high_accuracy_eval",
       "phases": {
         "train_mlip": {
           "status": "done",
@@ -465,14 +465,17 @@
           "max_epochs": 300
         },
         "generate_structures": {
-          "status": "active",
+          "status": "done",
           "candidates_target": 500,
           "selected_target": 50,
-          "md_runs_done": 1,
-          "md_runs_total": 3
+          "selected": 50
         },
         "high_accuracy_eval": {
-          "status": "pending"
+          "status": "active",
+          "total": 50,
+          "done": 0,
+          "succeeded": 0,
+          "failed": 0
         }
       },
       "best_model": {
