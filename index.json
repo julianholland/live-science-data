@@ -173,7 +173,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-07T06:59:32+01:00",
+      "updated_at": "2026-12-07T07:28:05+01:00",
       "state": "running",
       "workflow": "random_selection",
       "elements": [
@@ -187,7 +187,7 @@
         "total": 5,
         "completed": 4
       },
-      "phase": "generate_structures",
+      "phase": "high_accuracy_eval",
       "phases": {
         "train_mlip": {
           "status": "done",
@@ -200,14 +200,19 @@
           "max_epochs": 300
         },
         "generate_structures": {
-          "status": "active",
+          "status": "done",
           "candidates_target": 500,
           "selected_target": 50,
-          "md_runs_done": 32,
+          "candidates": 500,
+          "md_runs_done": 50,
           "md_runs_total": 50
         },
         "high_accuracy_eval": {
-          "status": "pending"
+          "status": "active",
+          "total": 50,
+          "done": 0,
+          "succeeded": 0,
+          "failed": 0
         }
       },
       "best_model": {
