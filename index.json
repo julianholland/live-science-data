@@ -293,7 +293,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-07T05:58:54+01:00",
+      "updated_at": "2026-12-08T00:29:10+01:00",
       "state": "running",
       "workflow": "committee_uncertainty",
       "elements": [
@@ -333,8 +333,8 @@
         "high_accuracy_eval": {
           "status": "active",
           "total": 50,
-          "done": 0,
-          "succeeded": 0,
+          "done": 7,
+          "succeeded": 7,
           "failed": 0
         }
       },
@@ -462,7 +462,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-07T23:59:59+01:00",
+      "updated_at": "2026-12-08T00:29:39+01:00",
       "state": "running",
       "workflow": "committee_uncertainty",
       "elements": [
@@ -499,8 +499,8 @@
         "high_accuracy_eval": {
           "status": "active",
           "total": 50,
-          "done": 35,
-          "succeeded": 33,
+          "done": 47,
+          "succeeded": 45,
           "failed": 2
         }
       },
