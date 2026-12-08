@@ -233,7 +233,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-07T06:17:56+01:00",
+      "updated_at": "2026-12-08T02:00:01+01:00",
       "state": "running",
       "workflow": "novelty_selection",
       "elements": [
@@ -270,8 +270,8 @@
         "high_accuracy_eval": {
           "status": "active",
           "total": 50,
-          "done": 0,
-          "succeeded": 0,
+          "done": 31,
+          "succeeded": 31,
           "failed": 0
         }
       },
@@ -293,7 +293,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-08T01:26:58+01:00",
+      "updated_at": "2026-12-08T01:46:57+01:00",
       "state": "running",
       "workflow": "committee_uncertainty",
       "elements": [
@@ -303,39 +303,26 @@
       "generator": "md",
       "evaluator": "qe",
       "loop": {
-        "current": 3,
+        "current": 4,
         "total": 5,
-        "completed": 3
+        "completed": 4
       },
-      "phase": "high_accuracy_eval",
+      "phase": "train_mlip",
       "phases": {
         "train_mlip": {
-          "status": "done",
+          "status": "active",
           "fits_total": 3,
-          "fits_done": 3,
+          "fits_done": 0,
           "fits_failed": 0,
-          "epochs": [
-            300,
-            300,
-            300
-          ],
-          "max_epochs": 300
+          "max_epochs": "dynamic"
         },
         "generate_structures": {
-          "status": "done",
+          "status": "pending",
           "candidates_target": 500,
-          "selected_target": 50,
-          "candidates": 500,
-          "md_runs_done": 50,
-          "md_runs_total": 50,
-          "selected": 50
+          "selected_target": 50
         },
         "high_accuracy_eval": {
-          "status": "active",
-          "total": 50,
-          "done": 39,
-          "succeeded": 39,
-          "failed": 0
+          "status": "pending"
         }
       },
       "best_model": {
@@ -346,7 +333,7 @@
         "mae_f_mev_per_a": 137.7,
         "n_structures": 42
       },
-      "report_loop": 2,
+      "report_loop": 3,
       "id": "viper_omat_md_committee",
       "title": "Carbon: Committee × NPT MD",
       "description": "Carbon MACE potential fine-tuned from the MACE-OMAT foundation model, using committee-uncertainty selection with NPT molecular dynamics exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
