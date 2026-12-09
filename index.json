@@ -4,7 +4,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-09T10:28:31+01:00",
+      "updated_at": "2026-12-09T10:55:32+01:00",
       "state": "running",
       "workflow": "committee_uncertainty",
       "elements": [
@@ -18,38 +18,26 @@
       "generator": "md",
       "evaluator": "qe",
       "loop": {
-        "current": 2,
+        "current": 3,
         "total": 5,
-        "completed": 2
+        "completed": 3
       },
-      "phase": "high_accuracy_eval",
+      "phase": "train_mlip",
       "phases": {
         "train_mlip": {
-          "status": "done",
+          "status": "active",
           "fits_total": 5,
-          "fits_done": 5,
-          "epochs": [
-            300,
-            300,
-            300,
-            300,
-            300
-          ],
-          "max_epochs": 300
+          "fits_done": 0,
+          "fits_failed": 0,
+          "max_epochs": "dynamic"
         },
         "generate_structures": {
-          "status": "done",
+          "status": "pending",
           "candidates_target": 1000,
-          "selected_target": 50,
-          "candidates": 1000,
-          "selected": 50
+          "selected_target": 50
         },
         "high_accuracy_eval": {
-          "status": "active",
-          "total": 50,
-          "done": 21,
-          "succeeded": 6,
-          "failed": 15
+          "status": "pending"
         }
       },
       "best_model": {
@@ -60,7 +48,7 @@
         "mae_f_mev_per_a": 118.3,
         "n_structures": 20
       },
-      "report_loop": 1,
+      "report_loop": 2,
       "id": "yun_an",
       "title": "Li–B–I–P–S solid electrolytes",
       "description": "Committee-uncertainty active learning fine-tuning the MACE-MPA-0 foundation model for lithium thioborophosphate-iodide solid electrolytes, using MD exploration and spin-polarised Quantum ESPRESSO labelling.",
