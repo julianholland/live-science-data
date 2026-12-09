@@ -4,7 +4,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-09T18:26:46+01:00",
+      "updated_at": "2026-12-09T19:08:16+01:00",
       "state": "running",
       "workflow": "committee_uncertainty",
       "elements": [
@@ -42,7 +42,8 @@
           "status": "active",
           "candidates_target": 1000,
           "selected_target": 50,
-          "md_runs_done": 29,
+          "candidates": 1000,
+          "md_runs_done": 30,
           "md_runs_total": 30
         },
         "high_accuracy_eval": {
