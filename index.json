@@ -4,7 +4,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-09T10:55:32+01:00",
+      "updated_at": "2026-12-09T11:24:16+01:00",
       "state": "running",
       "workflow": "committee_uncertainty",
       "elements": [
@@ -22,31 +22,40 @@
         "total": 5,
         "completed": 3
       },
-      "phase": "train_mlip",
+      "phase": "generate_structures",
       "phases": {
         "train_mlip": {
-          "status": "active",
+          "status": "done",
           "fits_total": 5,
-          "fits_done": 0,
+          "fits_done": 5,
           "fits_failed": 0,
-          "max_epochs": "dynamic"
+          "epochs": [
+            300,
+            300,
+            300,
+            300,
+            300
+          ],
+          "max_epochs": 300
         },
         "generate_structures": {
-          "status": "pending",
+          "status": "active",
           "candidates_target": 1000,
-          "selected_target": 50
+          "selected_target": 50,
+          "md_runs_done": 0,
+          "md_runs_total": 30
         },
         "high_accuracy_eval": {
           "status": "pending"
         }
       },
       "best_model": {
-        "loop": 2,
+        "loop": 3,
         "trainer": "mace",
         "split": "test",
-        "mae_e_mev_per_atom": 55.65,
-        "mae_f_mev_per_a": 118.3,
-        "n_structures": 20
+        "mae_e_mev_per_atom": 68.07,
+        "mae_f_mev_per_a": 119.4,
+        "n_structures": 21
       },
       "report_loop": 2,
       "id": "yun_an",
