@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "kind": "alomancy",
-  "updated_at": "2026-12-09T19:08:16+01:00",
+  "updated_at": "2026-12-09T19:54:11+01:00",
   "state": "running",
   "workflow": "committee_uncertainty",
   "elements": [
@@ -19,7 +19,7 @@
     "total": 5,
     "completed": 3
   },
-  "phase": "generate_structures",
+  "phase": "high_accuracy_eval",
   "phases": {
     "train_mlip": {
       "status": "done",
@@ -36,15 +36,20 @@
       "max_epochs": 300
     },
     "generate_structures": {
-      "status": "active",
+      "status": "done",
       "candidates_target": 1000,
       "selected_target": 50,
       "candidates": 1000,
       "md_runs_done": 30,
-      "md_runs_total": 30
+      "md_runs_total": 30,
+      "selected": 50
     },
     "high_accuracy_eval": {
-      "status": "pending"
+      "status": "active",
+      "total": 50,
+      "done": 0,
+      "succeeded": 0,
+      "failed": 0
     }
   },
   "best_model": {
