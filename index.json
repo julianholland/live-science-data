@@ -73,8 +73,8 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-11-14T18:03:16+01:00",
-      "state": "finished",
+      "updated_at": "2026-12-10T07:51:19+01:00",
+      "state": "running",
       "workflow": "committee_uncertainty",
       "elements": [
         "C"
@@ -83,11 +83,11 @@
       "generator": "md",
       "evaluator": "qe",
       "loop": {
-        "current": 10,
+        "current": 0,
         "total": 10,
-        "completed": 10
+        "completed": 0
       },
-      "phase": "done",
+      "phase": "high_accuracy_eval",
       "phases": {
         "train_mlip": {
           "status": "done",
@@ -104,26 +104,34 @@
         "generate_structures": {
           "status": "done",
           "candidates_target": 1000,
-          "selected_target": 100
+          "selected_target": 100,
+          "candidates": 1000,
+          "md_runs_done": 50,
+          "md_runs_total": 50,
+          "selected": 100
         },
         "high_accuracy_eval": {
-          "status": "done"
+          "status": "active",
+          "total": 100,
+          "done": 0,
+          "succeeded": 0,
+          "failed": 0
         }
       },
       "best_model": {
-        "loop": 10,
+        "loop": 0,
         "trainer": "mace",
         "split": "test",
-        "mae_e_mev_per_atom": 45.58,
-        "mae_f_mev_per_a": 187.3,
-        "n_structures": 601
+        "mae_e_mev_per_atom": 64.86,
+        "mae_f_mev_per_a": 190.1,
+        "n_structures": 632
       },
-      "report_loop": 10,
-      "id": "good_c",
-      "title": "Carbon",
-      "description": "Active learning of a MACE potential for carbon, used as an example system for the ALomancy paper.",
+      "report_loop": null,
+      "id": "all_c_omat",
+      "title": "Carbon: all data × MACE-OMAT",
+      "description": "Committee-uncertainty active learning fine-tuning the MACE-OMAT-0 foundation model for carbon, warm-started from every carbon structure labelled so far (including the six selection/generator benchmark runs), with NPT MD exploration and spin-polarised Quantum ESPRESSO labelling.",
       "gif": "structures.gif",
-      "report": "report/report.md"
+      "report": null
     },
     {
       "schema": 1,
@@ -224,7 +232,7 @@
       "report_loop": 4,
       "id": "viper_omat_md_random",
       "title": "Carbon: Random × NPT MD",
-      "description": "Carbon MACE potential fine-tuned from the MACE-OMAT foundation model, using random selection (baseline) with NPT molecular dynamics exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
+      "description": "Carbon MACE potential fine-tuned from the MACE-MPA-0 foundation model, using random selection (baseline) with NPT molecular dynamics exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
       "gif": "structures.gif",
       "report": "report/report.md"
     },
@@ -274,7 +282,7 @@
       "report_loop": 4,
       "id": "viper_omat_md_novelty",
       "title": "Carbon: Novelty × NPT MD",
-      "description": "Carbon MACE potential fine-tuned from the MACE-OMAT foundation model, using novelty selection with NPT molecular dynamics exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
+      "description": "Carbon MACE potential fine-tuned from the MACE-MPA-0 foundation model, using novelty selection with NPT molecular dynamics exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
       "gif": "structures.gif",
       "report": "report/report.md"
     },
@@ -324,7 +332,7 @@
       "report_loop": 3,
       "id": "viper_omat_md_committee",
       "title": "Carbon: Committee × NPT MD",
-      "description": "Carbon MACE potential fine-tuned from the MACE-OMAT foundation model, using committee-uncertainty selection with NPT molecular dynamics exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
+      "description": "Carbon MACE potential fine-tuned from the MACE-MPA-0 foundation model, using committee-uncertainty selection with NPT molecular dynamics exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
       "gif": "structures.gif",
       "report": "report/report.md"
     },
@@ -377,7 +385,7 @@
       "report_loop": 5,
       "id": "viper_omat_ezga_random",
       "title": "Carbon: Random × EZGA",
-      "description": "Carbon MACE potential fine-tuned from the MACE-OMAT foundation model, using random selection (baseline) with EZGA genetic-algorithm search exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
+      "description": "Carbon MACE potential fine-tuned from the MACE-MPA-0 foundation model, using random selection (baseline) with EZGA genetic-algorithm search exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
       "gif": "structures.gif",
       "report": "report/report.md"
     },
@@ -430,7 +438,7 @@
       "report_loop": 5,
       "id": "viper_omat_ezga_novelty",
       "title": "Carbon: Novelty × EZGA",
-      "description": "Carbon MACE potential fine-tuned from the MACE-OMAT foundation model, using novelty selection with EZGA genetic-algorithm search exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
+      "description": "Carbon MACE potential fine-tuned from the MACE-MPA-0 foundation model, using novelty selection with EZGA genetic-algorithm search exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
       "gif": "structures.gif",
       "report": "report/report.md"
     },
@@ -480,7 +488,7 @@
       "report_loop": 4,
       "id": "viper_omat_ezga_committee",
       "title": "Carbon: Committee × EZGA",
-      "description": "Carbon MACE potential fine-tuned from the MACE-OMAT foundation model, using committee-uncertainty selection with EZGA genetic-algorithm search exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
+      "description": "Carbon MACE potential fine-tuned from the MACE-MPA-0 foundation model, using committee-uncertainty selection with EZGA genetic-algorithm search exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
       "gif": "structures.gif",
       "report": "report/report.md"
     }

@@ -47,7 +47,7 @@
   "report_loop": 5,
   "id": "viper_omat_ezga_novelty",
   "title": "Carbon: Novelty × EZGA",
-  "description": "Carbon MACE potential fine-tuned from the MACE-OMAT foundation model, using novelty selection with EZGA genetic-algorithm search exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
+  "description": "Carbon MACE potential fine-tuned from the MACE-MPA-0 foundation model, using novelty selection with EZGA genetic-algorithm search exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
   "gif": "structures.gif",
   "report": "report/report.md"
 }

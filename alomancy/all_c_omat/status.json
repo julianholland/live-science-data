@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "alomancy",
+  "updated_at": "2026-12-10T07:51:19+01:00",
+  "state": "running",
+  "workflow": "committee_uncertainty",
+  "elements": [
+    "C"
+  ],
+  "trainer": "mace",
+  "generator": "md",
+  "evaluator": "qe",
+  "loop": {
+    "current": 0,
+    "total": 10,
+    "completed": 0
+  },
+  "phase": "high_accuracy_eval",
+  "phases": {
+    "train_mlip": {
+      "status": "done",
+      "fits_total": 3,
+      "fits_done": 3,
+      "fits_failed": 0,
+      "epochs": [
+        300,
+        300,
+        300
+      ],
+      "max_epochs": 300
+    },
+    "generate_structures": {
+      "status": "done",
+      "candidates_target": 1000,
+      "selected_target": 100,
+      "candidates": 1000,
+      "md_runs_done": 50,
+      "md_runs_total": 50,
+      "selected": 100
+    },
+    "high_accuracy_eval": {
+      "status": "active",
+      "total": 100,
+      "done": 0,
+      "succeeded": 0,
+      "failed": 0
+    }
+  },
+  "best_model": {
+    "loop": 0,
+    "trainer": "mace",
+    "split": "test",
+    "mae_e_mev_per_atom": 64.86,
+    "mae_f_mev_per_a": 190.1,
+    "n_structures": 632
+  },
+  "report_loop": null,
+  "id": "all_c_omat",
+  "title": "Carbon: all data × MACE-OMAT",
+  "description": "Committee-uncertainty active learning fine-tuning the MACE-OMAT-0 foundation model for carbon, warm-started from every carbon structure labelled so far (including the six selection/generator benchmark runs), with NPT MD exploration and spin-polarised Quantum ESPRESSO labelling.",
+  "gif": "structures.gif",
+  "report": null
+}
