@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "kind": "alomancy",
-  "updated_at": "2026-12-09T14:42:47+01:00",
+  "updated_at": "2026-12-10T20:39:25+01:00",
   "state": "finished",
   "workflow": "novelty_selection",
   "elements": [
@@ -20,9 +20,12 @@
     "train_mlip": {
       "status": "done",
       "fits_total": 1,
-      "fits_done": 0,
+      "fits_done": 1,
       "fits_failed": 0,
-      "max_epochs": "dynamic"
+      "epochs": [
+        300
+      ],
+      "max_epochs": 300
     },
     "generate_structures": {
       "status": "done",
@@ -34,14 +37,14 @@
     }
   },
   "best_model": {
-    "loop": 4,
+    "loop": 5,
     "trainer": "mace",
     "split": "test",
-    "mae_e_mev_per_atom": 18.77,
-    "mae_f_mev_per_a": 63.5,
-    "n_structures": 57
+    "mae_e_mev_per_atom": 15.92,
+    "mae_f_mev_per_a": 52.8,
+    "n_structures": 66
   },
-  "report_loop": 4,
+  "report_loop": 5,
   "id": "viper_omat_md_novelty",
   "title": "Carbon: Novelty × NPT MD",
   "description": "Carbon MACE potential fine-tuned from the MACE-MPA-0 foundation model, using novelty selection with NPT molecular dynamics exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
