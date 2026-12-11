@@ -1,25 +1,25 @@
-# ALomancy report: al_loop_4
+# ALomancy report: al_loop_5
 
-Workflow `committee_uncertainty` · trainer `mace` · generator `md` · evaluator `qe` · generated 2026-12-11T21:34:16
+Workflow `committee_uncertainty` · trainer `mace` · generator `md` · evaluator `qe` · generated 2026-12-11T22:01:16
 
-**Status:** 💡 1 info · 80 warning(s) logged
+**Status:** 💡 1 info · 0 warning(s) logged
 
 ## Headline
 
-| | loop 3 | loop 4 | change |
+| | loop 4 | loop 5 | change |
 |---|---:|---:|---:|
-| Best model test force MAE (eV/Å) | 0.138 | 0.136 | -1% |
-| Best model test energy MAE (meV/atom) | 23.3 | 23.1 | -1% |
-| Training structures | 710 | 800 | +13% |
-| Test structures | 52 | 61 | +17% |
-| New structures this loop | 35 | 31 | -11% |
-| Warnings / errors logged | 1 | 80 | +7900% |
+| Best model test force MAE (eV/Å) | 0.136 | 0.135 | -1% |
+| Best model test energy MAE (meV/atom) | 23.1 | 19.5 | -15% |
+| Training structures | 800 | 800 | +0% |
+| Test structures | 61 | 61 | +0% |
+| New structures this loop | 31 | 0 | -100% |
+| Warnings / errors logged | 80 | 0 | -100% |
 
-Best model: fit_0 of 3 (chosen on the `valid` split).
+Best model: fit_1 of 3 (chosen on the `valid` split).
 
 ## Issues & suggestions
 
-- 💡 **overfitting**: The best model's test force MAE (0.136 eV/Å) is 2.3x its training MAE (0.0599 eV/Å). The test set covers configurations training doesn't: keep adding data, or raise general.dataset_kwargs.valid_fraction to select models on held-out data.
+- 💡 **overfitting**: The best model's test force MAE (0.135 eV/Å) is 3.2x its training MAE (0.0415 eV/Å). The test set covers configurations training doesn't: keep adding data, or raise general.dataset_kwargs.valid_fraction to select models on held-out data.
 
 ## Trends
 
@@ -30,6 +30,7 @@ Best model: fit_0 of 3 (chosen on the `valid` split).
 | 2 | 0.142 | 620 | 31 | 50/50 | 98% | 0 | 2 |
 | 3 | 0.138 | 710 | 35 | 50/50 | 100% | 0 | 1 |
 | 4 | 0.136 | 800 | 31 | 50/50 | 100% | 0 | 80 |
+| 5 | 0.135 | 800 | 0 | 0 | n/a | 0 | 0 |
 
 ![Best-model MAE per loop](plots/training_al_loop_mae_plot.png)
 
@@ -39,7 +40,7 @@ Best model: fit_0 of 3 (chosen on the `valid` split).
 
 ![Best model parity](plots/best_model_parity.png)
 
-Median relative error: train energy 0.2%, force 5.5%; test energy 0.2%, force 14.1%.
+Median relative error: train energy 0.2%, force 3.7%; test energy 0.2%, force 14.6%.
 Energies with |formation energy| < 0.05 eV/atom and atoms with |F| < 0.1 eV/Å are left out; force error is |ΔF|/|F| per atom.
 
 ![Best model percentage error](plots/best_model_percent_error.png)
@@ -58,68 +59,23 @@ Energies with |formation energy| < 0.05 eV/atom and atoms with |F| < 0.1 eV/Å a
 | init_trimer | 79 | 0 | 0 | 79 |
 | **all** | **800** | **61** | **373** | **1234** |
 
-- Redundancy removal: 0 structure(s) flagged in total, 0 of this loop's 31 new.
-- DFT geometry-optimisation starting frames: 69 stored this loop, 68 used (the rest excluded by the train/test filters or redundancy removal).
+- Redundancy removal: 0 structure(s) flagged in total, 0 of this loop's 0 new.
 - Quality filters: high_force: 373, formation_energy: 17.
 
 ![Training set composition](plots/training_set_composition.png)
 
-### Redundancy removal
-
-Redundancy removal flags near-duplicate training structures, so the model isn't trained on many copies of the same geometry. Each structure is described by `char_vec_128`: all of its interatomic distances, sorted and resampled to 128 values (`global_descriptor/atomic_distance_descriptor.make_char_vec`). Two structures count as duplicates when the Euclidean distance between their descriptors is below a tolerance: in database order, each structure still in the training set is kept unless it is within the tolerance of one already kept. The plot sweeps that tolerance and counts how many structures are kept at each value. **We are looking for plateaus** (shaded): ranges where the count doesn't change, so the result doesn't depend on the exact tolerance. The orange line (right axis) is the number of structures removed between consecutive tolerance steps, the gradient of the count: zero on a plateau. The start of the lowest plateau at least `general.redundancy_kwargs.min_plateau_width` of the swept range wide is used (dashed line). Nothing is flagged when no plateau qualifies, or when it would flag more than `max_flagged_fraction` of the structures; `general.redundancy_kwargs.tolerance` sets the tolerance directly.
-
-- This loop: 515 structures probed; the lowest plateau would flag more than 50% of them, so nothing was flagged.
-
-![Redundancy tolerance probe](plots/redundancy_tolerance_probe.png)
-
 ## DFT
 
-- Structures: 50 returned of 50 submitted (50 relaxed, 0 single point).
-- Geometry optimisation: 50/50 reached the force ceiling (0.05 eV/Å); steps mean 26.9, median 22, max 185 of 200 allowed.
-- Average DFT time per relaxation: 15.6 min (median 11.7, max 105.8; 50 structures).
-- Largest per-atom force after DFT: median 0.04, max 0.05 eV/Å.
-- DFT phase wall-clock: 24.2 h (mean queue time 348 min).
-
-**Structures evaluated with DFT this loop (final geometries)**
-
-![Structures evaluated with DFT this loop (final geometries)](plots/added_structures.gif)
+No DFT this loop.
 
 ## MLIP training: mace
 
-- Best fit (fit_0) trained for 299 epochs, stage two from epoch 240; weights kept from epoch 242.
+- Best fit (fit_1) trained for 299 epochs, stage two from epoch 240; weights kept from epoch 241.
 
 ![Best model training curve](plots/best_model_training_curve.png)
-
-## Structure generation: MD
-
-- Runs: 50 (50 completed, 0 seed(s) replaced)
-- Frames: 5000 recorded, 4950 physical (no bond < 0.5 Å, volume ≤ 3 x the seed's, seed frames left out), 500 picked as candidates, spread over each run
-- Ensemble npt, T = 500 K, timestep 0.2 fs
-
-![MD frames per run](plots/md_frames_per_run.png)
-
-![MD temperature](plots/md_temperature.png)
-
-## High-accuracy evaluation: QE
-
-![DFT geometry steps](plots/dft_geometry_steps.png)
-
-![DFT wall time](plots/dft_wall_time.png)
-
-## Selection: committee uncertainty
-
-- 500 candidates scored; 50 selected (10 %; max force std dev ≥ 0.12 eV/Å).
-
-![Committee force std dev](plots/committee_force_std_dev.png)
 
 ## Warnings and events
 
 | event | meaning | count |
 |---|---|---:|
-| `dft_summary` | DFT batch summary | 1 |
-| `job_still_queued` | jobs still queued after their time limit (waiting on) | 3 |
-| `jobs_started` | remote jobs started | 5 |
-| `md_summary` | MD summary | 1 |
-| `quality_filtered` | train/test quality filter passes | 2 |
-| `redundancy_cap_hit` | redundancy removal skipped (would flag too many) | 1 |
-| `ssh_auth_lost` | ssh login lost (waited for a new login) | 79 |
+| `jobs_started` | remote jobs started | 1 |

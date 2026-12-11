@@ -292,7 +292,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-11T21:59:50+01:00",
+      "updated_at": "2026-12-11T22:01:07+01:00",
       "state": "finished",
       "workflow": "committee_uncertainty",
       "elements": [
@@ -311,9 +311,10 @@
         "train_mlip": {
           "status": "done",
           "fits_total": 3,
-          "fits_done": 2,
+          "fits_done": 3,
           "fits_failed": 0,
           "epochs": [
+            300,
             300,
             300
           ],
@@ -329,14 +330,14 @@
         }
       },
       "best_model": {
-        "loop": 4,
+        "loop": 5,
         "trainer": "mace",
         "split": "test",
-        "mae_e_mev_per_atom": 23.08,
-        "mae_f_mev_per_a": 135.9,
-        "n_structures": 52
+        "mae_e_mev_per_atom": 19.52,
+        "mae_f_mev_per_a": 134.7,
+        "n_structures": 61
       },
-      "report_loop": 4,
+      "report_loop": 5,
       "id": "viper_omat_md_committee",
       "title": "Carbon: Committee × NPT MD",
       "description": "Carbon MACE potential fine-tuned from the MACE-MPA-0 foundation model, using committee-uncertainty selection with NPT molecular dynamics exploration and Quantum ESPRESSO labelling. One of six runs comparing selection strategies and structure generators for the ALomancy paper.",
