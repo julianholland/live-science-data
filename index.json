@@ -4,7 +4,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-12T07:15:36+01:00",
+      "updated_at": "2026-12-12T07:51:56+01:00",
       "state": "running",
       "workflow": "committee_uncertainty",
       "elements": [
@@ -42,7 +42,7 @@
           "status": "active",
           "candidates_target": 1000,
           "selected_target": 50,
-          "md_runs_done": 22,
+          "md_runs_done": 25,
           "md_runs_total": 30
         },
         "high_accuracy_eval": {
@@ -67,7 +67,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-12T07:29:25+01:00",
+      "updated_at": "2026-12-12T07:54:51+01:00",
       "state": "running",
       "workflow": "committee_uncertainty",
       "elements": [
@@ -104,9 +104,9 @@
         "high_accuracy_eval": {
           "status": "active",
           "total": 100,
-          "done": 87,
-          "succeeded": 68,
-          "failed": 19
+          "done": 90,
+          "succeeded": 70,
+          "failed": 20
         }
       },
       "best_model": {
