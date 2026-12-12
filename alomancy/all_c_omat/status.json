@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "kind": "alomancy",
-  "updated_at": "2026-12-12T09:58:48+01:00",
+  "updated_at": "2026-12-12T10:28:06+01:00",
   "state": "running",
   "workflow": "committee_uncertainty",
   "elements": [
@@ -38,8 +38,8 @@
     "high_accuracy_eval": {
       "status": "active",
       "total": 100,
-      "done": 95,
-      "succeeded": 73,
+      "done": 97,
+      "succeeded": 75,
       "failed": 22
     }
   },
