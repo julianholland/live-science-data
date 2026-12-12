@@ -4,7 +4,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-12T19:43:16+01:00",
+      "updated_at": "2026-12-12T20:27:13+01:00",
       "state": "running",
       "workflow": "committee_uncertainty",
       "elements": [
@@ -50,9 +50,9 @@
         "high_accuracy_eval": {
           "status": "active",
           "total": 50,
-          "done": 3,
-          "succeeded": 0,
-          "failed": 3
+          "done": 5,
+          "succeeded": 1,
+          "failed": 4
         }
       },
       "best_model": {
@@ -73,7 +73,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-12T10:30:15+01:00",
+      "updated_at": "2026-12-12T20:14:27+01:00",
       "state": "running",
       "workflow": "committee_uncertainty",
       "elements": [
@@ -83,36 +83,26 @@
       "generator": "md",
       "evaluator": "qe",
       "loop": {
-        "current": 0,
+        "current": 1,
         "total": 10,
-        "completed": 0
+        "completed": 1
       },
-      "phase": "high_accuracy_eval",
+      "phase": "train_mlip",
       "phases": {
         "train_mlip": {
-          "status": "done",
+          "status": "active",
           "fits_total": 3,
-          "fits_done": 3,
-          "epochs": [
-            300,
-            300,
-            300
-          ],
-          "max_epochs": 300
+          "fits_done": 0,
+          "fits_failed": 0,
+          "max_epochs": "dynamic"
         },
         "generate_structures": {
-          "status": "done",
+          "status": "pending",
           "candidates_target": 1000,
-          "selected_target": 100,
-          "candidates": 1000,
-          "selected": 100
+          "selected_target": 100
         },
         "high_accuracy_eval": {
-          "status": "active",
-          "total": 100,
-          "done": 98,
-          "succeeded": 75,
-          "failed": 23
+          "status": "pending"
         }
       },
       "best_model": {
@@ -123,12 +113,12 @@
         "mae_f_mev_per_a": 190.1,
         "n_structures": 632
       },
-      "report_loop": null,
+      "report_loop": 0,
       "id": "all_c_omat",
       "title": "Carbon: all data × MACE-OMAT",
       "description": "Committee-uncertainty active learning fine-tuning the MACE-OMAT-0 foundation model for carbon, warm-started from every carbon structure labelled so far (including the six selection/generator benchmark runs), with NPT MD exploration and spin-polarised Quantum ESPRESSO labelling.",
       "gif": "structures.gif",
-      "report": null
+      "report": "report/report.md"
     },
     {
       "schema": 1,
