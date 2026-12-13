@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "kind": "alomancy",
-  "updated_at": "2026-12-13T02:26:17+01:00",
+  "updated_at": "2026-12-13T03:10:02+01:00",
   "state": "finished",
   "workflow": "committee_uncertainty",
   "elements": [
@@ -24,9 +24,16 @@
     "train_mlip": {
       "status": "done",
       "fits_total": 5,
-      "fits_done": 0,
+      "fits_done": 5,
       "fits_failed": 0,
-      "max_epochs": "dynamic"
+      "epochs": [
+        300,
+        300,
+        300,
+        300,
+        300
+      ],
+      "max_epochs": 300
     },
     "generate_structures": {
       "status": "done",
@@ -38,14 +45,14 @@
     }
   },
   "best_model": {
-    "loop": 4,
+    "loop": 5,
     "trainer": "mace",
     "split": "test",
-    "mae_e_mev_per_atom": 59.37,
-    "mae_f_mev_per_a": 142.7,
-    "n_structures": 25
+    "mae_e_mev_per_atom": 57.1,
+    "mae_f_mev_per_a": 153.6,
+    "n_structures": 28
   },
-  "report_loop": 4,
+  "report_loop": 5,
   "id": "yun_an",
   "title": "Li–B–I–P–S solid electrolytes",
   "description": "Committee-uncertainty active learning fine-tuning the MACE-MPA-0 foundation model for lithium thioborophosphate-iodide solid electrolytes, using MD exploration and spin-polarised Quantum ESPRESSO labelling.",
