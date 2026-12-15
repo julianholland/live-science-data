@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "kind": "alomancy",
-  "updated_at": "2026-12-15T11:16:39+01:00",
+  "updated_at": "2026-12-15T23:26:08+01:00",
   "state": "running",
   "workflow": "committee_uncertainty",
   "elements": [
@@ -20,9 +20,13 @@
     "train_mlip": {
       "status": "active",
       "fits_total": 3,
-      "fits_done": 0,
+      "fits_done": 1,
       "fits_failed": 0,
-      "max_epochs": "dynamic"
+      "epochs": [
+        174,
+        174
+      ],
+      "max_epochs": 174
     },
     "generate_structures": {
       "status": "pending",
