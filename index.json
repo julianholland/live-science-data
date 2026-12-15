@@ -65,7 +65,7 @@
     {
       "schema": 1,
       "kind": "alomancy",
-      "updated_at": "2026-12-15T23:32:53+01:00",
+      "updated_at": "2026-12-16T00:26:09+01:00",
       "state": "running",
       "workflow": "committee_uncertainty",
       "elements": [
@@ -79,21 +79,22 @@
         "total": 10,
         "completed": 3
       },
-      "phase": "train_mlip",
+      "phase": "generate_structures",
       "phases": {
         "train_mlip": {
-          "status": "active",
+          "status": "done",
           "fits_total": 3,
-          "fits_done": 2,
+          "fits_done": 3,
           "fits_failed": 0,
           "epochs": [
+            174,
             174,
             174
           ],
           "max_epochs": 174
         },
         "generate_structures": {
-          "status": "pending",
+          "status": "active",
           "candidates_target": 1000,
           "selected_target": 100
         },
@@ -102,12 +103,12 @@
         }
       },
       "best_model": {
-        "loop": 2,
+        "loop": 3,
         "trainer": "mace",
         "split": "test",
-        "mae_e_mev_per_atom": 29.22,
-        "mae_f_mev_per_a": 185.1,
-        "n_structures": 653
+        "mae_e_mev_per_atom": 22.55,
+        "mae_f_mev_per_a": 171.5,
+        "n_structures": 657
       },
       "report_loop": 2,
       "id": "all_c_omat",
