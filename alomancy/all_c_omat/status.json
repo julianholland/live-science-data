@@ -23,6 +23,7 @@
       "fits_done": 1,
       "fits_failed": 0,
       "epochs": [
+        173,
         173
       ],
       "max_epochs": 173
