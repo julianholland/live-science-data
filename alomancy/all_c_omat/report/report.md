@@ -1,26 +1,26 @@
-# ALomancy report: al_loop_4
+# ALomancy report: al_loop_5
 
-Workflow `committee_uncertainty` · trainer `mace` · generator `md` · evaluator `qe` · generated 2026-12-23T00:31:58
+Workflow `committee_uncertainty` · trainer `mace` · generator `md` · evaluator `qe` · generated 2026-12-25T11:10:37
 
-**Status:** ✖ 2 errors · 12 warning(s) logged
+**Status:** ✖ 2 errors · 14 warning(s) logged
 
 ## Headline
 
-| | loop 3 | loop 4 | change |
+| | loop 4 | loop 5 | change |
 |---|---:|---:|---:|
-| Best model test force MAE (eV/Å) | 0.171 | 0.172 | +0% |
-| Best model test energy MAE (meV/atom) | 22.5 | 22 | -3% |
-| Training structures | 8.33e+03 | 9.19e+03 | +10% |
-| Test structures | 579 | 624 | +8% |
-| New structures this loop | 404 | 391 | -3% |
-| Warnings / errors logged | 16 | 12 | -25% |
+| Best model test force MAE (eV/Å) | 0.172 | 0.171 | -0% |
+| Best model test energy MAE (meV/atom) | 22 | 21.8 | -1% |
+| Training structures | 9.19e+03 | 9.52e+03 | +4% |
+| Test structures | 624 | 658 | +5% |
+| New structures this loop | 391 | 136 | -65% |
+| Warnings / errors logged | 12 | 14 | +17% |
 
 Best model: fit_0 of 3 (chosen on the `valid` split).
 
 ## Issues & suggestions
 
-- ✖ **remote_jobs_failed**: 10/156 remote jobs (6%) failed (10) or died (0). Check the job logs (results/alomancy.log has each failure's traceback); jobs killed by the scheduler usually need a longer max_time for that phase, or a partition with more memory.
-- ✖ **dft_partial_failure**: 10/100 structures sent to DFT (10%) came back without a result. The DFT section counts them by cause; each structure's error is in results/<loop>/high_accuracy_evaluation/failures.json.
+- ✖ **remote_jobs_failed**: 13/156 remote jobs (8%) failed (11) or died (2). Check the job logs (results/alomancy.log has each failure's traceback); jobs killed by the scheduler usually need a longer max_time for that phase, or a partition with more memory.
+- ✖ **dft_partial_failure**: 13/100 structures sent to DFT (13%) came back without a result. The DFT section counts them by cause; each structure's error is in results/<loop>/high_accuracy_evaluation/failures.json.
 
 <details><summary>Suggestions file notes</summary>
 
@@ -39,6 +39,7 @@ Best model: fit_0 of 3 (chosen on the `valid` split).
 | 2 | 0.185 | 7415 | 466 | 20 | 100% | 0 | 3 |
 | 3 | 0.171 | 8334 | 404 | 85/100 | 100% | 0 | 16 |
 | 4 | 0.172 | 9188 | 391 | 90/100 | 100% | 0 | 12 |
+| 5 | 0.171 | 9522 | 136 | 87/100 | 100% | 0 | 14 |
 
 ![Best-model MAE per loop](plots/training_al_loop_mae_plot.png)
 
@@ -48,7 +49,7 @@ Best model: fit_0 of 3 (chosen on the `valid` split).
 
 ![Best model parity](plots/best_model_parity.png)
 
-Median relative error: train energy 0.1%, force 13.9%; test energy 0.1%, force 16.3%.
+Median relative error: train energy 0.1%, force 14.0%; test energy 0.1%, force 16.4%.
 Energies with |formation energy| < 0.05 eV/atom and atoms with |F| < 0.1 eV/Å are left out; force error is |ΔF|/|F| per atom.
 
 ![Best model percentage error](plots/best_model_percent_error.png)
@@ -59,7 +60,7 @@ Energies with |formation energy| < 0.05 eV/atom and atoms with |F| < 0.1 eV/Å a
 |---|---:|---:|---:|---:|
 | CNa_dataset | 4059 | 392 | 141 | 4592 |
 | IsolatedAtom | 1 | 0 | 0 | 1 |
-| high_sd | 2191 | 227 | 26 | 2444 |
+| high_sd | 2525 | 261 | 30 | 2816 |
 | init_MP | 7 | 1 | 0 | 8 |
 | init_amorphous | 26 | 3 | 0 | 29 |
 | init_dimer | 95 | 0 | 0 | 95 |
@@ -75,11 +76,11 @@ Energies with |formation energy| < 0.05 eV/atom and atoms with |F| < 0.1 eV/Å a
 | viper_md_committee | 346 | 0 | 6 | 352 |
 | viper_md_novelty | 329 | 0 | 2 | 331 |
 | viper_md_random | 387 | 0 | 0 | 387 |
-| **all** | **9188** | **624** | **731** | **10543** |
+| **all** | **9522** | **658** | **735** | **10915** |
 
-- Redundancy removal: 0 structure(s) flagged in total, 0 of this loop's 391 new.
-- DFT geometry-optimisation starting frames: 511 stored this loop, 508 used (the rest excluded by the train/test filters or redundancy removal).
-- Quality filters: high_force: 721, formation_energy: 26.
+- Redundancy removal: 0 structure(s) flagged in total, 0 of this loop's 136 new.
+- DFT geometry-optimisation starting frames: 236 stored this loop, 232 used (the rest excluded by the train/test filters or redundancy removal).
+- Quality filters: high_force: 725, formation_energy: 26.
 
 ![Training set composition](plots/training_set_composition.png)
 
@@ -87,17 +88,17 @@ Energies with |formation energy| < 0.05 eV/atom and atoms with |F| < 0.1 eV/Å a
 
 Redundancy removal flags near-duplicate training structures, so the model isn't trained on many copies of the same geometry. Each structure is described by `char_vec_128`: all of its interatomic distances, sorted and resampled to 128 values (`global_descriptor/atomic_distance_descriptor.make_char_vec`). Two structures count as duplicates when the Euclidean distance between their descriptors is below a tolerance: in database order, each structure still in the training set is kept unless it is within the tolerance of one already kept. The plot sweeps that tolerance and counts how many structures are kept at each value. **We are looking for plateaus** (shaded): ranges where the count doesn't change, so the result doesn't depend on the exact tolerance. The orange line (right axis) is the number of structures removed between consecutive tolerance steps, the gradient of the count: zero on a plateau. The start of the lowest plateau at least `general.redundancy_kwargs.min_plateau_width` of the swept range wide is used (dashed line). Nothing is flagged when no plateau qualifies, or when it would flag more than `max_flagged_fraction` of the structures; `general.redundancy_kwargs.tolerance` sets the tolerance directly.
 
-- This loop: 6,861 structures probed; the lowest plateau would flag more than 50% of them, so nothing was flagged.
+- This loop: 7,017 structures probed; the lowest plateau would flag more than 50% of them, so nothing was flagged.
 
 ![Redundancy tolerance probe](plots/redundancy_tolerance_probe.png)
 
 ## DFT
 
-- Structures: 90 returned of 100 submitted (90 relaxed, 0 single point).
-- Geometry optimisation: 90/90 reached the force ceiling (0.05 eV/Å); steps mean 19.5, median 16, max 61 of 200 allowed.
-- Average DFT time per relaxation: 89.1 min (median 51.5, max 780.4; 90 structures).
+- Structures: 87 returned of 100 submitted (87 relaxed, 0 single point).
+- Geometry optimisation: 87/87 reached the force ceiling (0.05 eV/Å); steps mean 20.9, median 19, max 45 of 200 allowed.
+- Average DFT time per relaxation: 134.8 min (median 65.1, max 844.3; 87 structures).
 - Largest per-atom force after DFT: median 0.04, max 0.05 eV/Å.
-- DFT phase wall-clock: 127.9 h (mean queue time 993 min).
+- DFT phase wall-clock: 15.2 h (mean queue time 32 min).
 
 **Structures evaluated with DFT this loop (final geometries)**
 
@@ -105,7 +106,7 @@ Redundancy removal flags near-duplicate training structures, so the model isn't 
 
 ## MLIP training: mace
 
-- Best fit (fit_0) trained for 172 epochs, stage two from epoch 138; weights kept from epoch 172.
+- Best fit (fit_0) trained for 170 epochs, stage two from epoch 136; weights kept from epoch 170.
 
 ![Best model training curve](plots/best_model_training_curve.png)
 
@@ -127,7 +128,7 @@ Redundancy removal flags near-duplicate training structures, so the model isn't 
 
 ## Selection: committee uncertainty
 
-- 1000 candidates scored; 100 selected (10 %; max force std dev ≥ 0.0837 eV/Å).
+- 1000 candidates scored; 100 selected (10 %; max force std dev ≥ 0.0828 eV/Å).
 
 ![Committee force std dev](plots/committee_force_std_dev.png)
 
@@ -136,9 +137,9 @@ Redundancy removal flags near-duplicate training structures, so the model isn't 
 | event | meaning | count |
 |---|---|---:|
 | `dft_summary` | DFT batch summary | 1 |
-| `job_failed` | remote job failed | 10 |
+| `job_died` | remote job died (killed / lost) | 2 |
+| `job_failed` | remote job failed | 11 |
 | `jobs_started` | remote jobs started | 4 |
 | `md_summary` | MD summary | 1 |
 | `quality_filtered` | train/test quality filter passes | 2 |
 | `redundancy_cap_hit` | redundancy removal skipped (would flag too many) | 1 |
-| `ssh_auth_lost` | ssh login lost (waited for a new login) | 1 |
