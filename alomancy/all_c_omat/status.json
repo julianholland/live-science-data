@@ -24,6 +24,7 @@
       "fits_failed": 0,
       "epochs": [
         170,
+        170,
         170
       ],
       "max_epochs": 170
